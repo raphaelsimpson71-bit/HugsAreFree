@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hugs Are Free — Template 2: Editorial Warmth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory:      #F7F0E6;
+      --ivory-dark: #EDE4D5;
+      --charcoal:   #2C2416;
+      --terracotta: #D95F3B;
+      --coral-soft: #F4896B;
+      --sage:       #4A7B5E;
+      --sage-light: #C8DDD1;
+      --gold:       #FFB800;
+      --pink:       #FF3E8A;
+      --teal:       #00C9C9;
+      --lime:       #7AC943;
+      --cream-card: #FDF8F2;
+      --shadow-sm:  0 2px 12px rgba(44,36,22,0.08);
+      --shadow-md:  0 8px 32px rgba(44,36,22,0.12);
+      --shadow-lg:  0 20px 60px rgba(44,36,22,0.16);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247,240,230,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(44,36,22,0.08);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--charcoal);
+    }
+    .nav-logo img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--charcoal);
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      background: var(--terracotta);
+      color: white !important;
+      opacity: 1 !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      font-weight: 700 !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--charcoal) !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 5rem 4rem 4rem;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -300px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255,184,0,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--sage-light);
+      color: var(--sage);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before { content: '❤'; font-size: 0.85rem; }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+    .hero-headline .word-free {
+      display: block;
+      color: var(--sage);
+      -webkit-text-stroke: 2px var(--sage);
+      position: relative;
+    }
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--charcoal);
+      opacity: 0.65;
+      font-weight: 300;
+      max-width: 440px;
+    }
+    .hero-sub strong {
+      font-weight: 700;
+      opacity: 1;
+      color: var(--charcoal);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--terracotta);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 20px rgba(217,95,59,0.3);
+    }
+    .btn-primary:hover {
+      background: var(--charcoal);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(44,36,22,0.25);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--charcoal);
+      padding: 1rem 2rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--charcoal);
+      transition: background 0.25s, color 0.25s, transform 0.25s;
+    }
+    .btn-secondary:hover {
+      background: var(--charcoal);
+      color: var(--ivory);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(44,36,22,0.1);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--terracotta);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.55;
+      margin-top: 0.15rem;
+    }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-logo-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .hero-logo-wrap img {
+      width: min(420px, 90%);
+      height: min(420px, 90%);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--charcoal);
+      box-shadow: var(--shadow-lg), 16px 16px 0 var(--terracotta);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .hero-logo-wrap img:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: var(--shadow-lg), 22px 22px 0 var(--terracotta);
+    }
+    .hero-logo-placeholder {
+      width: min(420px, 90%);
+      height: min(420px, 90%);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #FFCF4B 50%, var(--coral-soft) 100%);
+      border: 6px solid var(--charcoal);
+      box-shadow: var(--shadow-lg), 16px 16px 0 var(--terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: transform 0.4s ease;
+    }
+    .hero-logo-placeholder:hover { transform: translateY(-6px) rotate(-1deg); }
+    .hero-badge {
+      position: absolute;
+      bottom: 20px;
+      right: -20px;
+      background: white;
+      border: 2px solid var(--charcoal);
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+      box-shadow: var(--shadow-md);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+    }
+    .float-accent {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 4s ease-in-out infinite;
+    }
+    .float-accent:nth-child(2) { top: 10%; left: -5%; animation-delay: 0.5s; }
+    .float-accent:nth-child(3) { top: 20%; right: 5%; font-size: 1.4rem; animation-delay: 1s; }
+    .float-accent:nth-child(4) { bottom: 25%; left: -8%; font-size: 1.2rem; animation-delay: 1.5s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .divider-wave {
+      height: 80px;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .divider-wave svg { display: block; width: 100%; height: 100%; }
+
+    /* ── MISSION ── */
+    .mission {
+      background: var(--charcoal);
+      color: var(--ivory);
+      position: relative;
+    }
+    .mission-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .mission-tag {
+      display: inline-block;
+      color: var(--coral-soft);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .mission-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .mission-title em {
+      font-style: italic;
+      color: var(--coral-soft);
+    }
+    .mission-body {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      opacity: 0.75;
+      max-width: 460px;
+      margin-bottom: 2rem;
+    }
+    .btn-outline-light {
+      display: inline-block;
+      border: 2px solid rgba(247,240,230,0.4);
+      color: var(--ivory);
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.25s, background 0.25s, transform 0.25s;
+    }
+    .btn-outline-light:hover {
+      border-color: var(--coral-soft);
+      background: var(--coral-soft);
+      color: white;
+      transform: translateY(-2px);
+    }
+    .mission-photo {
+      aspect-ratio: 4/3;
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      color: rgba(247,240,230,0.35);
+      font-size: 0.85rem;
+      font-style: italic;
+      text-align: center;
+      padding: 2rem;
+    }
+    .mission-photo .photo-icon { font-size: 3.5rem; opacity: 0.4; }
+
+    /* ── TOGETHER ── */
+    .together {
+      background: var(--ivory);
+      padding: 6rem 2rem;
+    }
+    .together-inner { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--terracotta); }
+    .section-sub {
+      text-align: center;
+      font-size: 1rem;
+      opacity: 0.55;
+      max-width: 480px;
+      margin: 0 auto 3.5rem;
+      line-height: 1.7;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .pillar-card {
+      background: var(--cream-card);
+      border: 1px solid rgba(44,36,22,0.08);
+      border-radius: 24px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+      cursor: default;
+    }
+    .pillar-card:hover {
+      transform: translateY(-8px) rotate(-0.5deg);
+      box-shadow: var(--shadow-md);
+      border-color: var(--terracotta);
+    }
+    .pillar-emoji { font-size: 3rem; display: block; margin-bottom: 1.2rem; }
+    .pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.6rem;
+    }
+    .pillar-desc { font-size: 0.85rem; opacity: 0.55; line-height: 1.6; }
+    .pillar-card:nth-child(1) { background: #FFF5EC; }
+    .pillar-card:nth-child(2) { background: #F0F7F3; }
+    .pillar-card:nth-child(3) { background: #FFF0F5; }
+    .pillar-card:nth-child(4) { background: #FEFAE8; }
+
+    /* ── MERCH ── */
+    .merch {
+      background: var(--ivory-dark);
+      padding: 6rem 2rem;
+    }
+    .merch-inner { max-width: 1200px; margin: 0 auto; }
+    .merch-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+    }
+    .merch-title-block .section-eyebrow { text-align: left; }
+    .merch-title-block .section-title { text-align: left; margin-bottom: 0; }
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .merch-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(44,36,22,0.05);
+    }
+    .merch-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .merch-img {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--ivory-dark), var(--sage-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: rgba(44,36,22,0.3);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 1rem;
+    }
+    .merch-img .merch-emoji { font-size: 3rem; }
+    .merch-info { padding: 1.25rem; }
+    .merch-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.25rem;
+    }
+    .merch-price {
+      font-size: 0.85rem;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .merch-btn {
+      display: block;
+      text-align: center;
+      background: var(--charcoal);
+      color: white;
+      padding: 0.65rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .merch-btn:hover { background: var(--terracotta); transform: scale(1.02); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--terracotta);
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255,184,0,0.2) 0%, transparent 50%);
+    }
+    .newsletter-inner {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    .newsletter-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .newsletter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .newsletter-title em { font-style: italic; }
+    .newsletter-sub {
+      color: rgba(255,255,255,0.8);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0.75rem;
+      background: white;
+      border-radius: 100px;
+      padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+      box-shadow: 0 8px 30px rgba(44,36,22,0.2);
+    }
+    .newsletter-form input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      background: transparent;
+      color: var(--charcoal);
+    }
+    .newsletter-form input::placeholder { opacity: 0.45; }
+    .newsletter-form button {
+      background: var(--charcoal);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .newsletter-form button:hover { background: var(--ivory); color: var(--charcoal); transform: scale(1.02); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1C1712;
+      color: var(--ivory);
+      padding: 4rem 2rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(247,240,230,0.1);
+    }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0.75rem 0 0.5rem;
+    }
+    .footer-brand-tagline {
+      font-size: 0.85rem;
+      opacity: 0.45;
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+    .footer-socials { display: flex; gap: 0.75rem; }
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .social-btn:hover { background: var(--terracotta); transform: translateY(-2px); }
+    .footer-col-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral-soft);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(247,240,230,0.55);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--ivory); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      opacity: 0.35;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; min-height: auto; gap: 2.5rem; }
+      .hero-visual { order: -1; }
+      .hero-logo-wrap img, .hero-logo-placeholder { width: 260px; height: 260px; }
+      .mission-inner { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2.5rem; }
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+      .merch-grid { grid-template-columns: 1fr 1fr; }
+      .merch-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+      .merch-grid { grid-template-columns: 1fr 1fr; }
+      .newsletter-form { flex-direction: column; border-radius: 20px; padding: 1rem; }
+      .newsletter-form button { border-radius: 12px; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="/logo.png" alt="Hugs Are Free" onerror="this.style.display='none'" />
+      <span class="nav-logo-text">Hugs Are Free</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Get Involved</a></li>
+      <li><a href="#">Resources</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#" class="nav-cta">Join the Movement</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section style="background: var(--ivory); overflow: hidden;">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">A kindness movement</div>
+      <h1 class="hero-headline reveal reveal-delay-1">
+        Hugs<br>
+        <em>are</em><br>
+        <span class="word-free">Free.</span>
+      </h1>
+      <p class="hero-sub reveal reveal-delay-2">
+        <strong>A Movement of Kindness.</strong><br>
+        A Culture of Care. We believe everyone deserves to feel seen, heard, and loved — no matter what.
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#" class="btn-primary">Join the Movement</a>
+        <a href="#" class="btn-secondary">Shop Merch</a>
+      </div>
+      <div class="hero-stats reveal reveal-delay-4">
+        <div>
+          <div class="stat-num">10K+</div>
+          <div class="stat-label">Community Members</div>
+        </div>
+        <div>
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Cities Reached</div>
+        </div>
+        <div>
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Hugs Given</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal reveal-delay-2">
+      <span class="float-accent">💗</span>
+      <span class="float-accent">🌼</span>
+      <span class="float-accent">✨</span>
+      <div class="hero-logo-wrap">
+        <img src="/logo.png" alt="Hugs Are Free" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="hero-logo-placeholder" style="display:none;">
+          <span style="font-size:3rem;">🤗</span>
+          <span style="font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;color:#2C2416;text-align:center;">HUGS<br><em style="color:#D95F3B;">ARE</em><br>FREE</span>
+        </div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Spreading Kindness Daily
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WAVE DIVIDER ── -->
+<div class="divider-wave" style="background: var(--ivory);">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#2C2416"/>
+  </svg>
+</div>
+
+<!-- ── MISSION ── -->
+<section class="mission">
+  <div class="mission-inner">
+    <div>
+      <div class="mission-tag reveal">Our Mission</div>
+      <h2 class="mission-title reveal reveal-delay-1">We exist to <em>remind</em> the world that kindness is always free.</h2>
+      <p class="mission-body reveal reveal-delay-2">
+        Hugs Are Free is a community-driven movement dedicated to spreading love, raising mental health awareness, and creating stronger, more caring communities — one kind act at a time.
+      </p>
+      <a href="#" class="btn-outline-light reveal reveal-delay-3">Learn More About Us</a>
+    </div>
+    <div class="mission-photo reveal reveal-delay-2">
+      <span class="photo-icon">📸</span>
+      <span>Your group photo goes here.<br>Replace with a real image in the Next.js version.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── WAVE DIVIDER ── -->
+<div class="divider-wave" style="background: var(--charcoal);">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C360,80 1080,0 1440,60 L1440,80 L0,80 Z" fill="#F7F0E6"/>
+  </svg>
+</div>
+
+<!-- ── TOGETHER WE CAN ── -->
+<section class="together">
+  <div class="together-inner">
+    <div class="section-eyebrow reveal">Our Pillars</div>
+    <h2 class="section-title reveal reveal-delay-1">Together, <em>we can</em></h2>
+    <p class="section-sub reveal reveal-delay-2">Small acts of love ripple outward. Here's what we're building together.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal reveal-delay-1">
+        <span class="pillar-emoji">💗</span>
+        <div class="pillar-title">Break the Stigma</div>
+        <p class="pillar-desc">Let's talk openly about mental health — no shame, no silence.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <span class="pillar-emoji">🤝</span>
+        <div class="pillar-title">Build Community</div>
+        <p class="pillar-desc">Stronger together. Kindness forever. Real connections matter.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-3">
+        <span class="pillar-emoji">💚</span>
+        <div class="pillar-title">Share Love</div>
+        <p class="pillar-desc">Small actions create big impact. You never know whose day you'll change.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-4">
+        <span class="pillar-emoji">🌟</span>
+        <div class="pillar-title">Be the Change</div>
+        <p class="pillar-desc">You never know who needs a hug. Be the reason someone smiles today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MERCH ── -->
+<section class="merch">
+  <div class="merch-inner">
+    <div class="merch-header">
+      <div class="merch-title-block">
+        <div class="section-eyebrow reveal" style="text-align:left;">Wear the Movement</div>
+        <h2 class="section-title reveal reveal-delay-1" style="text-align:left;">Featured <em>Merch</em></h2>
+      </div>
+      <a href="#" class="btn-secondary reveal reveal-delay-2">Shop All →</a>
+    </div>
+    <div class="merch-grid">
+      <div class="merch-card reveal reveal-delay-1">
+        <div class="merch-img"><span class="merch-emoji">👕</span>Add product image</div>
+        <div class="merch-info">
+          <div class="merch-name">Classic Tee</div>
+          <div class="merch-price">$24.99</div>
+          <a href="#" class="merch-btn">Buy Now</a>
+        </div>
+      </div>
+      <div class="merch-card reveal reveal-delay-2">
+        <div class="merch-img"><span class="merch-emoji">🧥</span>Add product image</div>
+        <div class="merch-info">
+          <div class="merch-name">Hugs Hoodie</div>
+          <div class="merch-price">$44.99</div>
+          <a href="#" class="merch-btn">Buy Now</a>
+        </div>
+      </div>
+      <div class="merch-card reveal reveal-delay-3">
+        <div class="merch-img"><span class="merch-emoji">🏷️</span>Add product image</div>
+        <div class="merch-info">
+          <div class="merch-name">Sticker Pack</div>
+          <div class="merch-price">$6.99</div>
+          <a href="#" class="merch-btn">Buy Now</a>
+        </div>
+      </div>
+      <div class="merch-card reveal reveal-delay-4">
+        <div class="merch-img"><span class="merch-emoji">🌈</span>Add product image</div>
+        <div class="merch-info">
+          <div class="merch-name">Tie-Dye Tee</div>
+          <div class="merch-price">$29.99</div>
+          <a href="#" class="merch-btn">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <div class="newsletter-icon reveal">💌</div>
+    <h2 class="newsletter-title reveal reveal-delay-1">Stay <em>in the loop</em></h2>
+    <p class="newsletter-sub reveal reveal-delay-2">Get updates on events, new merch, and ways to make a difference. No spam — only love.</p>
+    <form class="newsletter-form reveal reveal-delay-3" onsubmit="return false">
+      <input type="email" placeholder="Enter your email address" />
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <img src="/logo.png" alt="Hugs Are Free" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(247,240,230,0.3);" onerror="this.style.display='none'" />
+        <div class="footer-brand-name">Hugs Are Free</div>
+        <div class="footer-brand-tagline">A movement of kindness.<br>A culture of care.</div>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">IG</a>
+          <a href="#" class="social-btn" aria-label="TikTok">TK</a>
+          <a href="#" class="social-btn" aria-label="YouTube">YT</a>
+          <a href="#" class="social-btn" aria-label="X">X</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Get Involved</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Shop Merch</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Mental Health Resources</a></li>
+          <li><a href="#">Crisis Support</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Hugs Are Free. All rights reserved.</span>
+      <span>Made with 💗 for a kinder world</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible')
+        observer.unobserve(e.target)
+      }
+    })
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' })
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
+
+  // Trigger hero reveals immediately
+  setTimeout(() => {
+    document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'))
+  }, 100)
+
+  // Newsletter form
+  const form = document.querySelector('.newsletter-form')
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      const input = form.querySelector('input')
+      const btn = form.querySelector('button')
+      if (!input.value) return
+      btn.textContent = '✓ Subscribed!'
+      btn.style.background = '#4A7B5E'
+      input.value = ''
+      setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; }, 3000)
+    })
+  }
+</script>
+</body>
+</html>

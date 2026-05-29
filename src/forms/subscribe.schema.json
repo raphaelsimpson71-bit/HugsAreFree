@@ -1,0 +1,13 @@
+{
+  "title": "Stay in the Loop",
+  "submitLabel": "Subscribe",
+  "fields": [
+    {
+      "name": "email",
+      "label": "Email Address",
+      "type": "email",
+      "required": true,
+      "placeholder": "Enter your email address"
+    }
+  ]
+}
