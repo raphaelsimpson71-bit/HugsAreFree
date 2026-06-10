@@ -43,26 +43,36 @@ export default async function FeaturedMerch() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-[18px]">
-          {products.map((product) => (
-            <div
-              key={product.id}
-              className="bg-white text-brand-black rounded-2xl overflow-hidden hover:-translate-y-1.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.35)] transition-all"
-            >
-              <div className="aspect-square bg-gradient-to-br from-[#f4f1ea] to-[#e6e0d3] flex items-center justify-center text-[60px]">
-                {product.image_url ? (
-                  <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
-                ) : (
-                  product.emoji ?? '👕'
-                )}
-              </div>
-              <div className="p-3.5 pb-[18px] text-center">
-                <div className="text-sm font-extrabold mb-2">{product.name}</div>
-                <span className="inline-block bg-brand-pink text-white text-xs font-extrabold px-3.5 py-1 rounded-full">
-                  ${product.price.toFixed(2)}
-                </span>
-              </div>
-            </div>
-          ))}
+          {products.map((product) => {
+            const href = product.buy_url || '/shop'
+            const isExternal = href.startsWith('http')
+            return (
+              <a
+                key={product.id}
+                href={href}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                className="group bg-white text-brand-black rounded-2xl overflow-hidden hover:-translate-y-1.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.35)] transition-all block"
+              >
+                <div className="aspect-square bg-gradient-to-br from-[#f4f1ea] to-[#e6e0d3] flex items-center justify-center text-[60px]">
+                  {product.image_url ? (
+                    <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
+                  ) : (
+                    product.emoji ?? '👕'
+                  )}
+                </div>
+                <div className="p-3.5 pb-[18px] text-center">
+                  <div className="text-sm font-extrabold mb-2">{product.name}</div>
+                  <span className="inline-block bg-brand-pink text-white text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+                    ${product.price.toFixed(2)}
+                  </span>
+                  <div className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-brand-black/40 group-hover:text-brand-pink transition-colors">
+                    Shop Now →
+                  </div>
+                </div>
+              </a>
+            )
+          })}
         </div>
       </div>
     </section>

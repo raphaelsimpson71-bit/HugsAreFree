@@ -12,6 +12,7 @@ export default function NewsletterSignup() {
     e.preventDefault()
     if (!email) return
     setStatus('loading')
+    setMessage('')
     const res = await fetch('/api/subscribe', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -21,8 +22,8 @@ export default function NewsletterSignup() {
     if (res.ok) {
       setStatus('success')
       setEmail('')
-      setMessage('Thanks for subscribing!')
-      setTimeout(() => setStatus('idle'), 3000)
+      setMessage('Thanks for subscribing! 🎉')
+      setTimeout(() => { setStatus('idle'); setMessage('') }, 4000)
     } else {
       setStatus('error')
       setMessage(json.error ?? 'Could not subscribe. Try again.')
@@ -64,8 +65,24 @@ export default function NewsletterSignup() {
           </button>
         </form>
       </div>
-      {status === 'error' && (
-        <p className="text-center text-white/90 text-sm mt-3 font-medium">{message}</p>
+
+      {/* Success message */}
+      {status === 'success' && message && (
+        <p className="text-center text-white font-bold text-sm mt-4">{message}</p>
+      )}
+
+      {/* Error message with dismiss */}
+      {status === 'error' && message && (
+        <div className="flex items-center justify-center gap-3 mt-4">
+          <p className="text-white/90 text-sm font-medium">{message}</p>
+          <button
+            onClick={() => { setStatus('idle'); setMessage('') }}
+            className="text-white/70 hover:text-white text-lg leading-none"
+            aria-label="Dismiss"
+          >
+            ✕
+          </button>
+        </div>
       )}
     </section>
   )
